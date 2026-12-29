@@ -24,6 +24,17 @@ def make_llm():
     return model
 
 
+def github_client():
+    return MultiServerMCPClient(
+        {
+            'github':{
+                'url':'https://api.githubcopilot.com/mcp/',
+                'transport':'streamable_http',
+                'headers':{'Authorization':f"Bearer {GITHUB_TOKEN}"}
+            }
+        }
+    )
+
 
 
 

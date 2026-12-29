@@ -35,6 +35,14 @@ def github_client():
         }
     )
 
+####### Structured Output ###########
+class Category(BaseModel):
+    name:str=Field(description='exact  category name from the rubric')
+    score:int=Field(description='score from 0 to 10')
+    reason:str=Field(description='give a one line decision like why you rate this repository,based on the facts.')
+
+
+
 
 
 

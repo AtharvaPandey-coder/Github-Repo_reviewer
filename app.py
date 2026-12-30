@@ -107,7 +107,38 @@ Do not give advice. Do not guess. If something is missing, write 'MISSING'.
 
 """
     result=await agent.ainvoke({'messages':[('user',prompt)]},{'recursion_limit':30})
-    return {'notes':result['messages'][-1].text}
+    return {'notes':result['messages'][-1].text[:12000]}
+
+def scores_repo(state:State):
+    prompt = f"""You are a strict reviewer who checks if a student's GitHub repo is internship-ready.
+
+FACTS about the repo:
+{state['notes']}
+
+Score EXACTLY these 6 categories from 0 to 10, using only the facts above:
+1. README quality (clear description, features, tech stack)
+2. Project structure (sensible files, .gitignore, no junk files)
+3. Setup instructions (a stranger can install and run it)
+4. Commit history (regular, meaningful messages)
+5. Demo and results (screenshots, results, a live link)
+6. Tests and license
+
+Then write 3 to 6 fixes, the most valuable first. Each fix must be something concrete the student can do."""
+
+    result=model.with_structured_output(Review).invoke(prompt)
+    data=result.model_dump()
+
+    for c in data['categories']:
+        c['score']=max(0,min(10,c['score']))
+    scores=[c['score'] for c in data['categories']]
+    data['overall']=round(sum(scores)/len(scores),1) if scores else 0
+    data['fix'].sort(key=lambda f: f['priority'])
+    return {'review':data}
+
+
+
+
+
 
 
 

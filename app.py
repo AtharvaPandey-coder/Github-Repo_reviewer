@@ -137,7 +137,16 @@ Then write 3 to 6 fixes, the most valuable first. Each fix must be something con
 
 
 
+def approve_fixes(state:State):
+    response=interrupt({
+        'question':'which fixes do you want me to apply to your repository',
+        'fixes':[f['title'] for f  in state['review']['fix']]
+    })
 
+    return {'selected':response}
+
+def router_function(state:State):
+    return 'issues' if state['selected'] else 'stop'
 
 
 

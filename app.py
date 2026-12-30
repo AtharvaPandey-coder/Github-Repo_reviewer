@@ -42,6 +42,18 @@ class Category(BaseModel):
     reason:str=Field(description='give a one line decision like why you rate this repository,based on the facts.')
 
 
+class Fixes(BaseModel):
+    title:str=Field(description='short action title .. for example = Add a screenshot')
+    actions:list[str]=Field(description='2 to 4 conmcrete steps . That the usert should take')
+    priority:int=Field(description='1 = most important for recruiters, 3 = nice to have')
+    gain: int = Field(description="Points (1 to 3) the overall score would rise if this fix is done")
+
+
+class Review(BaseModel):
+    categories:list[Category]
+    fix:list[Fixes]
+
+
 
 
 

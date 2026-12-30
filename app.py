@@ -54,6 +54,14 @@ class Review(BaseModel):
     fix:list[Fixes]
 
 
+################## Initializing the state ###################
+class State(TypedDict):
+    owner:str # pasting the user repo full
+    repo:str # They are needed because github mcp tools needs owner and repo
+    notes:str # facts collected by mcp tools
+    review:Any# review means what things needs to be fixed 
+    selected:str # fixes that are selected
+    final:str # what happened at the end
 
 
 

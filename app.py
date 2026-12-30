@@ -81,6 +81,36 @@ def issue_body(fix):
 
 ### Nodes ####
 
+async def gather_facts(state:State):
+    tools=await github_client().list_tools()
+    read_tools=[t for t in tools if t in READ_FILES_CONTENT]
+
+    if  not read_tools:
+        raise RuntimeError(f"no read tools found .. ONly tools are {[t for t in tools]}")
+
+    agent=create_agent(model=model,tools=read_tools)
+    prompt=f"""
+You are collecting FACTS about the GitHub repo owner='{state['owner']}', repo='{state['repo']}'.
+Use your tools to do this:
+1. List the root folder (get_file_contents with an empty path).
+2. Read README.md.
+3. List the 10 latest commits.
+4. List the open issues.
+
+Then reply with FACTS only, as bullet points:
+- all root files and folders
+- whether these exist: README.md, requirements.txt, LICENSE, .gitignore, a tests folder, screenshots or images
+- the README text (first 3000 characters)
+- the latest commit messages and their dates
+- number of open issues
+Do not give advice. Do not guess. If something is missing, write 'MISSING'.
+
+"""
+    result=await agent.ainvoke({'messages':[('user',prompt)]},{'recursion_limit':30})
+    return {'notes':result['messages'][-1].text}
+
+
+
 
 
 

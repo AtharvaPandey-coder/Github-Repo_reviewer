@@ -63,6 +63,23 @@ class State(TypedDict):
     selected:str # fixes that are selected
     final:str # what happened at the end
 
+##### Helper Functions ############
+
+def parse_repo(url):
+    """Breaks the url into owner and repo so the github mcp tools we can use"""
+    if "github.com" not in url:
+        return None
+    result=urlparse(url.strip()).path.strip('/').split('/')
+    if len(result) < 2:
+        return None
+    return result[0],result[1].removesuffix('.git') 
+
+def issue_body(fix):
+    steps ="\n".join(f" - {a}" for a in fix['actions'])
+    return f"**Steps**\n{steps}"
+
+
+### Nodes ####
 
 
 

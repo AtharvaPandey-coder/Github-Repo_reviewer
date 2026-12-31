@@ -44,7 +44,7 @@ class Category(BaseModel):
 
 class Fixes(BaseModel):
     title:str=Field(description='short action title .. for example = Add a screenshot')
-    actions:list[str]=Field(description='2 to 4 conmcrete steps . That the usert should take')
+    actions:list[str]=Field(description='2 to 4 conmcrete steps . That the user should take')
     priority:int=Field(description='1 = most important for recruiters, 3 = nice to have')
     gain: int = Field(description="Points (1 to 3) the overall score would rise if this fix is done")
 
@@ -175,6 +175,27 @@ async def create_issues(state:State):
             lines.append(f"Failed :{fix['title']} as {e}")
 
     return {'result':"\n".join(lines)}
+
+
+@st.cache_resource
+def build_graph():
+    g=StateGraph(State)
+    g.add_node('gather_facts',gather_facts)
+    g.add_node('scores_repo',scores_repo)
+    g.add_node('approve_fixes',approve_fixes)
+    g.add_node('create_issue',create_issues)
+
+    g.add_edge(START,'gather_facts')
+    g.add_edge('gather_facts','scores_repo')
+    g.add_edge('scores_repo','approves_fixes')
+    g.add_conditional_edges(
+        'approves_fixes',router_function,
+        {'issue':'create_issue','stop':END}
+    )
+    g.add_edge('create_issues',END)
+
+    return g.compile(checkpointer=InMemorySaver())
+
 
 
         

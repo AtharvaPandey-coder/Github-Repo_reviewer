@@ -14,7 +14,7 @@ from langchain.agents import create_agent
 from typing import TypedDict,Any
 from pydantic import BaseModel,Field
 from langchain_mcp_adapters.client import MultiServerMCPClient
-
+load_dotenv()
 
 model=ChatGoogleGenerativeAI(model='gemini-2.5-flash',google_api_key=os.getenv('GEMINI_API_KEY'))
 READ_FILES_CONTENT={'get_file_contents','list_commits','list_issues'}

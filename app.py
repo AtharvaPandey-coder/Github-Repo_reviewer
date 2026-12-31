@@ -60,7 +60,7 @@ class State(TypedDict):
     repo:str # They are needed because github mcp tools needs owner and repo
     notes:str # facts collected by mcp tools
     review:Any# review means what things needs to be fixed 
-    selected:str # fixes that are selected
+    selected:list # fixes that are selected
     final:str # what happened at the end
 
 ##### Helper Functions ############
@@ -82,8 +82,8 @@ def issue_body(fix):
 ### Nodes ####
 
 async def gather_facts(state:State):
-    tools=await github_client().list_tools()
-    read_tools=[t for t in tools if t in READ_FILES_CONTENT]
+    tools=await github_client().get_tools()
+    read_tools=[t for t in tools if t.name in READ_FILES_CONTENT]
 
     if  not read_tools:
         raise RuntimeError(f"no read tools found .. ONly tools are {[t for t in tools]}")
@@ -140,7 +140,7 @@ Then write 3 to 6 fixes, the most valuable first. Each fix must be something con
 def approve_fixes(state:State):
     response=interrupt({
         'question':'which fixes do you want me to apply to your repository',
-        'fixes':[f['title'] for f  in state['review']['fix']]
+        'fixes':[state['review']]
     })
 
     return {'selected':response}
@@ -150,7 +150,7 @@ def router_function(state:State):
 
 
 async def create_issues(state:State):
-    tool_name={t.name: t for t in  await github_client().list_tools()}
+    tool_name={t.name: t for t in  await github_client().get_tools()}
     tool = tool_name.get('issue_write')
 
     if tool is None:

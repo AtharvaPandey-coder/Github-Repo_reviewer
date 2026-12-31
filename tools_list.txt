@@ -1,0 +1,241 @@
+TOTAL TOOLS: 47
+
+NAME     : add_comment_to_pending_review
+WHAT     : Add review comment to the requester's latest pending pull request review. A pending review needs to 
+REQUIRED : ['owner', 'repo', 'pullNumber', 'path', 'body', 'subjectType']
+ALL KEYS : ['body', 'line', 'owner', 'path', 'pullNumber', 'repo', 'side', 'startLine', 'startSide', 'subjectType']
+--------------------------------------------------
+NAME     : add_issue_comment
+WHAT     : Add a comment and/or reaction to a specific issue or issue comment in a GitHub repository. Use this 
+REQUIRED : ['owner', 'repo', 'issue_number']
+ALL KEYS : ['body', 'comment_id', 'issue_number', 'owner', 'reaction', 'repo']
+--------------------------------------------------
+NAME     : add_reply_to_pull_request_comment
+WHAT     : Add a reply and/or reaction to an existing pull request comment. This can create a new comment linke
+REQUIRED : ['owner', 'repo', 'commentId']
+ALL KEYS : ['body', 'commentId', 'owner', 'pullNumber', 'reaction', 'repo']
+--------------------------------------------------
+NAME     : create_branch
+WHAT     : Create a new branch in a GitHub repository
+REQUIRED : ['owner', 'repo', 'branch']
+ALL KEYS : ['branch', 'from_branch', 'owner', 'repo']
+--------------------------------------------------
+NAME     : create_or_update_file
+WHAT     : Create or update a single file in a GitHub repository. 
+If updating, you should provide the SHA of t
+REQUIRED : ['owner', 'repo', 'path', 'content', 'message', 'branch']
+ALL KEYS : ['allow_symlink_write', 'branch', 'content', 'message', 'owner', 'path', 'repo', 'sha']
+--------------------------------------------------
+NAME     : create_pull_request
+WHAT     : Create a new pull request in a GitHub repository.
+REQUIRED : ['owner', 'repo', 'title', 'head', 'base']
+ALL KEYS : ['base', 'body', 'draft', 'head', 'maintainer_can_modify', 'owner', 'repo', 'reviewers', 'title']
+--------------------------------------------------
+NAME     : create_repository
+WHAT     : Create a new GitHub repository in your account or specified organization
+REQUIRED : ['name']
+ALL KEYS : ['autoInit', 'description', 'name', 'organization', 'private']
+--------------------------------------------------
+NAME     : delete_file
+WHAT     : Delete a file from a GitHub repository
+REQUIRED : ['owner', 'repo', 'path', 'message', 'branch']
+ALL KEYS : ['branch', 'message', 'owner', 'path', 'repo']
+--------------------------------------------------
+NAME     : fork_repository
+WHAT     : Fork a GitHub repository to your account or specified organization
+REQUIRED : ['owner', 'repo']
+ALL KEYS : ['organization', 'owner', 'repo']
+--------------------------------------------------
+NAME     : get_commit
+WHAT     : Get details for a commit from a GitHub repository
+REQUIRED : ['owner', 'repo', 'sha']
+ALL KEYS : ['detail', 'owner', 'page', 'perPage', 'repo', 'sha']
+--------------------------------------------------
+NAME     : get_file_contents
+WHAT     : Get the contents of a file or directory from a GitHub repository
+REQUIRED : ['owner', 'repo']
+ALL KEYS : ['fields', 'owner', 'path', 'ref', 'repo', 'sha']
+--------------------------------------------------
+NAME     : get_label
+WHAT     : Get a specific label from a repository.
+REQUIRED : ['owner', 'repo', 'name']
+ALL KEYS : ['name', 'owner', 'repo']
+--------------------------------------------------
+NAME     : get_latest_release
+WHAT     : Get the latest release in a GitHub repository
+REQUIRED : ['owner', 'repo']
+ALL KEYS : ['owner', 'repo']
+--------------------------------------------------
+NAME     : get_me
+WHAT     : Get details of the authenticated GitHub user. Use this when a request is about the user's own profil
+REQUIRED : []
+ALL KEYS : []
+--------------------------------------------------
+NAME     : get_release_by_tag
+WHAT     : Get a specific release by its tag name in a GitHub repository
+REQUIRED : ['owner', 'repo', 'tag']
+ALL KEYS : ['owner', 'repo', 'tag']
+--------------------------------------------------
+NAME     : get_tag
+WHAT     : Get details about a specific git tag in a GitHub repository
+REQUIRED : ['owner', 'repo', 'tag']
+ALL KEYS : ['owner', 'repo', 'tag']
+--------------------------------------------------
+NAME     : get_team_members
+WHAT     : Get member usernames of a specific team in an organization. Limited to organizations accessible with
+REQUIRED : ['org', 'team_slug']
+ALL KEYS : ['org', 'team_slug']
+--------------------------------------------------
+NAME     : get_teams
+WHAT     : Get details of the teams the user is a member of. Limited to organizations accessible with current c
+REQUIRED : []
+ALL KEYS : ['user']
+--------------------------------------------------
+NAME     : issue_read
+WHAT     : Get information about a specific issue in a GitHub repository.
+REQUIRED : ['method', 'owner', 'repo', 'issue_number']
+ALL KEYS : ['issue_number', 'method', 'owner', 'page', 'perPage', 'repo']
+--------------------------------------------------
+NAME     : issue_write
+WHAT     : Create a new or update an existing issue in a GitHub repository.
+REQUIRED : ['method', 'owner', 'repo']
+ALL KEYS : ['assignees', 'body', 'duplicate_of', 'issue_fields', 'issue_number', 'labels', 'method', 'milestone', 'owner', 'parent_issue_number', 'parent_owner', 'parent_repo', 'repo', 'state', 'state_reason', 'status', 'title', 'type']
+--------------------------------------------------
+NAME     : list_branches
+WHAT     : List branches in a GitHub repository
+REQUIRED : ['owner', 'repo']
+ALL KEYS : ['owner', 'page', 'perPage', 'repo']
+--------------------------------------------------
+NAME     : list_commits
+WHAT     : Get list of commits of a branch in a GitHub repository. Returns at least 30 results per page by defa
+REQUIRED : ['owner', 'repo']
+ALL KEYS : ['author', 'fields', 'owner', 'page', 'path', 'perPage', 'repo', 'sha', 'since', 'until']
+--------------------------------------------------
+NAME     : list_issue_fields
+WHAT     : List issue fields for a repository or organization. Returns field definitions including name, type (
+REQUIRED : ['owner']
+ALL KEYS : ['owner', 'repo']
+--------------------------------------------------
+NAME     : list_issue_types
+WHAT     : List supported issue types for a repository or its owner organization. When repo is omitted, returns
+REQUIRED : ['owner']
+ALL KEYS : ['owner', 'repo']
+--------------------------------------------------
+NAME     : list_issues
+WHAT     : List issues in a GitHub repository. For pagination, use the 'endCursor' from the previous response's
+REQUIRED : ['owner', 'repo']
+ALL KEYS : ['after', 'direction', 'field_filters', 'fields', 'labels', 'orderBy', 'owner', 'perPage', 'repo', 'since', 'state']
+--------------------------------------------------
+NAME     : list_pull_requests
+WHAT     : List pull requests in a GitHub repository. If the user specifies an author, then DO NOT use this too
+REQUIRED : ['owner', 'repo']
+ALL KEYS : ['base', 'direction', 'fields', 'head', 'owner', 'page', 'perPage', 'repo', 'sort', 'state']
+--------------------------------------------------
+NAME     : list_releases
+WHAT     : List releases in a GitHub repository
+REQUIRED : ['owner', 'repo']
+ALL KEYS : ['fields', 'owner', 'page', 'perPage', 'repo']
+--------------------------------------------------
+NAME     : list_repository_collaborators
+WHAT     : List collaborators of a GitHub repository. Results are paginated; the response includes `nextPage`, 
+REQUIRED : ['owner', 'repo']
+ALL KEYS : ['affiliation', 'owner', 'page', 'perPage', 'repo']
+--------------------------------------------------
+NAME     : list_tags
+WHAT     : List git tags in a GitHub repository
+REQUIRED : ['owner', 'repo']
+ALL KEYS : ['owner', 'page', 'perPage', 'repo']
+--------------------------------------------------
+NAME     : merge_pull_request
+WHAT     : Merge a pull request in a GitHub repository.
+REQUIRED : ['owner', 'repo', 'pullNumber']
+ALL KEYS : ['commit_message', 'commit_title', 'expectedHeadSha', 'merge_method', 'owner', 'pullNumber', 'repo']
+--------------------------------------------------
+NAME     : pull_request_read
+WHAT     : Get information on a specific pull request in GitHub repository.
+REQUIRED : ['method', 'owner', 'repo', 'pullNumber']
+ALL KEYS : ['after', 'method', 'owner', 'page', 'perPage', 'pullNumber', 'repo']
+--------------------------------------------------
+NAME     : pull_request_review_write
+WHAT     : Create and/or submit, delete review of a pull request.
+
+Available methods:
+- create: Create a new re
+REQUIRED : ['method', 'owner', 'repo', 'pullNumber']
+ALL KEYS : ['body', 'commitID', 'event', 'method', 'owner', 'pullNumber', 'repo', 'resolutionReason', 'threadId']
+--------------------------------------------------
+NAME     : push_files
+WHAT     : Push multiple files to a GitHub repository in a single commit
+REQUIRED : ['owner', 'repo', 'branch', 'files', 'message']
+ALL KEYS : ['branch', 'files', 'message', 'owner', 'repo']
+--------------------------------------------------
+NAME     : request_copilot_review
+WHAT     : Request a GitHub Copilot code review for a pull request. Use this for automated feedback on pull req
+REQUIRED : ['owner', 'repo', 'pullNumber']
+ALL KEYS : ['owner', 'pullNumber', 'repo']
+--------------------------------------------------
+NAME     : run_secret_scanning
+WHAT     : Scan files, content, or recent changes for secrets such as API keys, passwords, tokens, and credenti
+REQUIRED : ['files', 'owner', 'repo']
+ALL KEYS : ['files', 'owner', 'repo']
+--------------------------------------------------
+NAME     : search_code
+WHAT     : Fast and precise code search across ALL GitHub repositories using GitHub's native search engine. Bes
+REQUIRED : ['query']
+ALL KEYS : ['fields', 'order', 'page', 'perPage', 'query', 'sort']
+--------------------------------------------------
+NAME     : search_commits
+WHAT     : Search for commits across GitHub repositories using GitHub's commit search syntax. Useful for findin
+REQUIRED : ['query']
+ALL KEYS : ['order', 'page', 'perPage', 'query', 'sort']
+--------------------------------------------------
+NAME     : search_issues
+WHAT     : Search issues using natural-language semantic matching. Best for conceptual or paraphrased queries (
+REQUIRED : ['query']
+ALL KEYS : ['fields', 'order', 'owner', 'page', 'perPage', 'query', 'repo', 'sort']
+--------------------------------------------------
+NAME     : search_pull_requests
+WHAT     : Search for pull requests in GitHub repositories using issues search syntax already scoped to is:pr
+REQUIRED : ['query']
+ALL KEYS : ['fields', 'order', 'owner', 'page', 'perPage', 'query', 'repo', 'sort']
+--------------------------------------------------
+NAME     : search_repositories
+WHAT     : Find GitHub repositories by name, description, readme, topics, or other metadata. Perfect for discov
+REQUIRED : ['query']
+ALL KEYS : ['minimal_output', 'order', 'page', 'perPage', 'query', 'sort']
+--------------------------------------------------
+NAME     : search_users
+WHAT     : Find GitHub users by username, real name, or other profile information. Useful for locating develope
+REQUIRED : ['query']
+ALL KEYS : ['order', 'page', 'perPage', 'query', 'sort']
+--------------------------------------------------
+NAME     : sub_issue_write
+WHAT     : Add a sub-issue to a parent issue in a GitHub repository.
+REQUIRED : ['method', 'owner', 'repo', 'issue_number', 'sub_issue_id']
+ALL KEYS : ['after_id', 'before_id', 'issue_number', 'method', 'owner', 'replace_parent', 'repo', 'sub_issue_id']
+--------------------------------------------------
+NAME     : ui_get
+WHAT     : Fetch UI data for MCP Apps (labels, assignees, milestones, issue types, branches, issue fields, revi
+REQUIRED : ['method', 'owner']
+ALL KEYS : ['method', 'owner', 'repo']
+--------------------------------------------------
+NAME     : update_issue_comment
+WHAT     : Update the body of an existing issue or pull request conversation comment. This tool cannot update p
+REQUIRED : ['owner', 'repo', 'comment_id', 'body']
+ALL KEYS : ['body', 'comment_id', 'owner', 'repo']
+--------------------------------------------------
+NAME     : update_issue_status
+WHAT     : Set an issue's planning status (not a GitHub Projects Status field). Read it with issue_read (method
+REQUIRED : ['owner', 'repo', 'issue_number', 'status']
+ALL KEYS : ['duplicate_of', 'issue_number', 'owner', 'repo', 'status']
+--------------------------------------------------
+NAME     : update_pull_request
+WHAT     : Update an existing pull request in a GitHub repository.
+REQUIRED : ['owner', 'repo', 'pullNumber']
+ALL KEYS : ['base', 'body', 'draft', 'maintainer_can_modify', 'owner', 'pullNumber', 'repo', 'reviewers', 'state', 'title']
+--------------------------------------------------
+NAME     : update_pull_request_branch
+WHAT     : Update the branch of a pull request with the latest changes from the base branch.
+REQUIRED : ['owner', 'repo', 'pullNumber']
+ALL KEYS : ['expectedHeadSha', 'owner', 'pullNumber', 'repo']
+--------------------------------------------------

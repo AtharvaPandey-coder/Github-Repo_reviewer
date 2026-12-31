@@ -149,6 +149,39 @@ def router_function(state:State):
     return 'issues' if state['selected'] else 'stop'
 
 
+async def create_issues(state:State):
+    tool_name={t.name: t for t in  await github_client().list_tools()}
+    tool = tool_name.get('issue_write')
+
+    if tool is None:
+        return{"result":f"NO create-issue tools found.Only listed tools are {list(tool)}"}
+
+    lines=[]
+
+    for i in state['selected']:
+        fix=state['review']['fix'][i]
+        args={
+            'owner':state['owner'],
+            'repo':state['repo'],
+            'title':fix['title'],
+            'body':issue_body(fix),
+            'method':'create'
+        }
+
+        try:
+            await tool.ainvoke(args)
+            lines.append(f"Created Issue : {fix['title']}")
+        except Exception as e:
+            lines.append(f"Failed :{fix['title']} as {e}")
+
+    return {'result':"\n".join(lines)}
+
+
+        
+
+
+
+
 
 
 

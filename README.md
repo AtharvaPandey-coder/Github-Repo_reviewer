@@ -104,3 +104,13 @@ streamlit run app.py
 - Add a custom MCP server with job-market data, to compare a repo's tech stack with what employers ask for
 - Add a downloadable review report
 - Detect duplicate issues before creating new ones
+
+## Project structure
+
+```text
+├── app.py              # agent and Streamlit UI
+├── requirements.txt
+├── .env                # secrets (not committed)
+├── .gitignore
+└── README.md
+```

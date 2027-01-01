@@ -20,8 +20,11 @@ model=ChatGoogleGenerativeAI(model='gemini-2.5-flash',google_api_key=os.getenv('
 READ_FILES_CONTENT={'get_file_contents','list_commits','list_issues'}
 GITHUB_TOKEN=os.getenv('GITHUB_TOKEN')
 
+
+## fix 
+# a fresh model each time avoids "event loop closed" errors in Streamlit
 def make_llm():
-    return model
+    return ChatGoogleGenerativeAI(model='gemini-2.5-flash',google_api_key=os.getenv('GEMINI_API_KEY'))
 
 
 def github_client():
@@ -177,6 +180,8 @@ async def create_issues(state:State):
     return {'result':"\n".join(lines)}
 
 
+
+### cached because the graph then survives reruns and pauses ####
 @st.cache_resource
 def build_graph():
     g=StateGraph(State)
@@ -198,7 +203,8 @@ def build_graph():
 
 
 
-        
+#################### Streamlit ##################################
+
 
 
 

@@ -85,3 +85,8 @@ GITHUB_TOKEN=github_pat_xxxxx
 ```bash
 streamlit run app.py
 ```
+## Safety notes
+
+- The agent reads text written by other people (READMEs, issues), which could contain instructions meant to mislead an LLM. The agent has read-only tools, and every write needs human approval.
+- Keep `.env` out of Git. Use a token limited to the repos you need, with a short expiry.
+- Use issue creation only on repos you own.

@@ -233,6 +233,27 @@ if st.button("Review this Repo"):
         st.error("Please paste a valid GitHub repo link.")
     else:
         owner,repo=parsed
+        for k  in st.session_state.keys():
+            if k.startswith('fix_'):
+                del st.session_state[k]
+
+        st.session_state.thread_id=str(uuid.uuid4())
+        config={'configurable':{'thread_id':st.session_state.thread_id}}
+        start={'owner':owner,'repo':repo,'notes':'','review':None,'selected':[],'final':''}
+        try:
+            with st.spinner("Agent is running ...PLease Wait"):
+                out=asyncio.run(app.ainvoke(start,config))
+            if '__interrupt__' not in out:
+                raise RuntimeError('The graph did not pause for approval.')
+            st.session_state.review=out['__interrupt__'][0].value['review']
+            st.session_state.stage='waiting'
+        except Exception as e:
+            st.session_state.stage='idle'
+            st.error(f"Something went wrong :{e}")
+
+
+
+
         
 
 

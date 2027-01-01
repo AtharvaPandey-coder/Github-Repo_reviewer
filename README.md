@@ -69,6 +69,17 @@ Tokens can always read public repos, so reviewing works on any public repo. Issu
 GEMINI_API_KEY=your_gemini_key
 GITHUB_TOKEN=github_pat_xxxxx
 ```
+## Usage
+
+1. Paste a repo link, for example `https://github.com/username/repo`.
+2. Click **Review this repo** and wait about a minute.
+3. Read the scores and the fix list.
+4. Tick the fixes you want, then click **Create selected issues**.
+5. Open the repo's **Issues** tab to see them.
+
+
+
+
 
 **4. Run**
 ```bash

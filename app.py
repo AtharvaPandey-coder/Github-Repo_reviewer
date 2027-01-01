@@ -126,16 +126,18 @@ Score EXACTLY these 6 categories from 0 to 10, using only the facts above:
 5. Demo and results (screenshots, results, a live link)
 6. Tests and license
 
-Then write 3 to 6 fixes, the most valuable first. Each fix must be something concrete the student can do."""
+Then write 3 to 6 fixes. For each fix, list concrete steps in actions and estimate the gain."""
 
-    result=model.with_structured_output(Review).invoke(prompt)
+    result=make_llm().with_structured_output(Review).invoke(prompt)
     data=result.model_dump()
 
     for c in data['categories']:
         c['score']=max(0,min(10,c['score']))
     scores=[c['score'] for c in data['categories']]
     data['overall']=round(sum(scores)/len(scores),1) if scores else 0
-    data['fix'].sort(key=lambda f: f['priority'])
+    for f in data['fix']:
+        f['gain']=max(1,min(3,f['gain']))
+    data['fix'].sort(key=lambda f: (f['priority'],-f['gain']))
     return {'review':data}
 
 
@@ -143,7 +145,7 @@ Then write 3 to 6 fixes, the most valuable first. Each fix must be something con
 def approve_fixes(state:State):
     response=interrupt({
         'question':'which fixes do you want me to apply to your repository',
-        'fixes':[state['review']]
+        'fixes':state['review']
     })
 
     return {'selected':response}

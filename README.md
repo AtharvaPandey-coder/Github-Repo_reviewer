@@ -39,3 +39,6 @@ START → gather_facts → scores_repo → approve_fixes (PAUSE) → router
 - **Hybrid scoring:** the LLM judges each category, and code clamps the scores, calculates the overall score and sorts the fixes.
 - **Schema-checked writes:** the `issue_write` call matches the tool's published schema (`method`, `owner` and `repo` are required).
 
+## Tech stack
+
+LangGraph · LangChain `create_agent` · `langchain-mcp-adapters` · GitHub MCP server · Gemini 2.5 Flash · Pydantic · Streamlit

@@ -89,9 +89,9 @@ async def gather_facts(state:State):
     read_tools=[t for t in tools if t.name in READ_FILES_CONTENT]
 
     if  not read_tools:
-        raise RuntimeError(f"no read tools found .. ONly tools are {[t for t in tools]}")
+        raise RuntimeError(f"no read tools found .. ONly tools are {[t.name for t in tools]}")# t.name prints readable names and not whole tool objects.
 
-    agent=create_agent(model=model,tools=read_tools)
+    agent=create_agent(model=make_llm(),tools=read_tools)
     prompt=f"""
 You are collecting FACTS about the GitHub repo owner='{state['owner']}', repo='{state['repo']}'.
 Use your tools to do this:

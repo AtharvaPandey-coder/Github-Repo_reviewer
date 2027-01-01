@@ -90,3 +90,10 @@ streamlit run app.py
 - The agent reads text written by other people (READMEs, issues), which could contain instructions meant to mislead an LLM. The agent has read-only tools, and every write needs human approval.
 - Keep `.env` out of Git. Use a token limited to the repos you need, with a short expiry.
 - Use issue creation only on repos you own.
+
+## Known limitations
+
+- The scores come from an LLM reading a text summary of the repo, so they are an estimate and not a measurement.
+- The agent samples key files and does not read every file in large repos.
+- The `gain` value on each fix is an estimate.
+- Clicking create twice creates duplicate issues.

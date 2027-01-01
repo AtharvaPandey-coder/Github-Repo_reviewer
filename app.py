@@ -16,7 +16,7 @@ from pydantic import BaseModel,Field
 from langchain_mcp_adapters.client import MultiServerMCPClient
 load_dotenv()
 
-model=ChatGoogleGenerativeAI(model='gemini-2.5-flash',google_api_key=os.getenv('GEMINI_API_KEY'))
+GEMINI_API_KEY=os.getenv('GEMINI_API_KEY')
 READ_FILES_CONTENT={'get_file_contents','list_commits','list_issues'}
 GITHUB_TOKEN=os.getenv('GITHUB_TOKEN')
 
@@ -208,6 +208,35 @@ def build_graph():
 
 
 #################### Streamlit ##################################
+
+st.set_page_config(page_title="Github Repo Reviewer")
+st.title("Github Repo Reviewer")
+st.write("Paste a GitHub repo link. The agent reads it through the GitHub MCP server and scores it for internship readiness.")
+
+if not GEMINI_API_KEY or not GITHUB_TOKEN:
+    st.error('Add GEMINI_API_KEY and GITHUB_TOKEN to your .env file.')
+    st.stop()
+
+
+app=build_graph()
+
+if 'stage' not in st.session_state:
+    st.session_state.stage='idle'  # idle -> waiting -> done
+
+
+repo_url = st.text_input('GitHub repo URL', placeholder='https://github.com/username/repo')
+
+if st.button("Review this Repo"):
+    parsed =parse_repo(repo_url)
+
+    if parsed is None:
+        st.error("Please paste a valid GitHub repo link.")
+    else:
+        owner,repo=parsed
+        
+
+
+
 
 
 

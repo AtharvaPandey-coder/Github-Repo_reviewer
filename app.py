@@ -158,8 +158,10 @@ async def create_issues(state:State):
     tool_name={t.name: t for t in  await github_client().get_tools()}
     tool = tool_name.get('issue_write')
 
+
+#list(tool) crashed when tool was None. tool_name is the dictionary of all tools, so list(tool_name) gives their names.
     if tool is None:
-        return{"result":f"NO create-issue tools found.Only listed tools are {list(tool)}"}
+        return{"result":f"NO create-issue tools found.Only listed tools are {list(tool_name)}"}
 
     lines=[]
 
@@ -179,7 +181,7 @@ async def create_issues(state:State):
         except Exception as e:
             lines.append(f"Failed :{fix['title']} as {e}")
 
-    return {'result':"\n".join(lines)}
+    return {'final':"\n".join(lines)}
 
 
 

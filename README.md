@@ -11,3 +11,20 @@ A LangGraph agent that reads any public GitHub repo through the **GitHub MCP ser
 3. Gemini scores the repo in 6 categories, and code calculates the overall score.
 4. You see a prioritized fix list with concrete steps.
 5. You tick the fixes you want. Only then does the app create GitHub issues, one per fix.
+
+
+## How it works
+
+```text
+START → gather_facts → scores_repo → approve_fixes (PAUSE) → router
+                                                               ├─ something ticked → create_issues → END
+                                                               └─ nothing ticked  → END
+```
+
+| Node | Type | Job |
+|---|---|---|
+| `gather_facts` | Agent + MCP read tools | Explores the repo and collects facts |
+| `scores_repo` | LLM judge + code | Scores 6 categories; code averages and sorts |
+| `approve_fixes` | Human-in-the-loop | `interrupt()` pauses the graph until you choose |
+| `router_function` | Code | Stops if nothing was approved |
+| `create_issues` | Direct MCP call | Creates one issue per approved fix |

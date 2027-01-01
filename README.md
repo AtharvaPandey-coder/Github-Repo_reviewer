@@ -114,3 +114,6 @@ streamlit run app.py
 ├── .gitignore
 └── README.md
 ```
+## Author
+
+**Atharva Pandey**, B.Tech Computer Science student building toward an AI/ML engineering career.

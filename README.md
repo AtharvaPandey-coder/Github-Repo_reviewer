@@ -42,3 +42,35 @@ START → gather_facts → scores_repo → approve_fixes (PAUSE) → router
 ## Tech stack
 
 LangGraph · LangChain `create_agent` · `langchain-mcp-adapters` · GitHub MCP server · Gemini 2.5 Flash · Pydantic · Streamlit
+## Setup
+
+**1. Clone and create a virtual environment**
+```bash
+git clone https://github.com/<your-username>/<your-repo-name>.git
+cd <your-repo-name>
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+**2. Create a GitHub fine-grained token** (Settings → Developer settings → Personal access tokens → Fine-grained tokens)
+
+| Setting | Value |
+|---|---|
+| Repository access | Only select repositories (the repos where issues may be created) |
+| Contents | Read-only |
+| Issues | Read and write |
+| Metadata | Read-only (added automatically) |
+
+Tokens can always read public repos, so reviewing works on any public repo. Issue creation works only on the repos you selected.
+
+**3. Create a `.env` file**
+```text
+GEMINI_API_KEY=your_gemini_key
+GITHUB_TOKEN=github_pat_xxxxx
+```
+
+**4. Run**
+```bash
+streamlit run app.py
+```

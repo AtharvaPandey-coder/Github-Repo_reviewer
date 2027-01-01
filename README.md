@@ -97,3 +97,10 @@ streamlit run app.py
 - The agent samples key files and does not read every file in large repos.
 - The `gain` value on each fix is an estimate.
 - Clicking create twice creates duplicate issues.
+
+## Future improvements
+
+- Evaluate the scores against manually rated repos and report the error
+- Add a custom MCP server with job-market data, to compare a repo's tech stack with what employers ask for
+- Add a downloadable review report
+- Detect duplicate issues before creating new ones

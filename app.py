@@ -196,12 +196,12 @@ def build_graph():
 
     g.add_edge(START,'gather_facts')
     g.add_edge('gather_facts','scores_repo')
-    g.add_edge('scores_repo','approves_fixes')
+    g.add_edge('scores_repo','approve_fixes')
     g.add_conditional_edges(
-        'approves_fixes',router_function,
+        'approve_fixes',router_function,
         {'issue':'create_issue','stop':END}
     )
-    g.add_edge('create_issues',END)
+    g.add_edge('create_issue',END)
 
     return g.compile(checkpointer=InMemorySaver())
 

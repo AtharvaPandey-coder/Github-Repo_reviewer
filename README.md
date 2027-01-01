@@ -28,3 +28,14 @@ START → gather_facts → scores_repo → approve_fixes (PAUSE) → router
 | `approve_fixes` | Human-in-the-loop | `interrupt()` pauses the graph until you choose |
 | `router_function` | Code | Stops if nothing was approved |
 | `create_issues` | Direct MCP call | Creates one issue per approved fix |
+
+## Key ideas
+
+- **MCP client:** connects to GitHub's official remote MCP server with `langchain-mcp-adapters`. Tools are discovered at run time, not hard-coded.
+- **Agent for reading, direct call for writing:** the LLM chooses tools only for exploring. Writing is done by plain code with exact inputs.
+- **Read-only allowlist:** the agent receives 3 read tools out of the 47 the server listed for my token. It cannot see any write tool.
+- **Human approval:** nothing is written to GitHub until a person ticks a fix and clicks the button.
+- **Structured output:** Gemini fills Pydantic forms (`Category`, `Fixes`, `Review`), not free text.
+- **Hybrid scoring:** the LLM judges each category, and code clamps the scores, calculates the overall score and sorts the fixes.
+- **Schema-checked writes:** the `issue_write` call matches the tool's published schema (`method`, `owner` and `repo` are required).
+

@@ -251,6 +251,38 @@ if st.button("Review this Repo"):
             st.session_state.stage='idle'
             st.error(f"Something went wrong :{e}")
 
+if st.session_state.stage in ('waiting','done'):
+    review=st.session_state.review
+
+    st.subheader("Score")
+    st.metric('Internship readlines',f"{review['overall']} / 10")
+
+    for c in review['categories']:
+        st.write(f"**{c['name']}  Score ->{c['score']}/10**   and the reason is {c['reason']}")
+
+    if st.session_state.stage == 'waiting':
+        st.subheader("Fixes (most important first)")
+        st.write('Tick the fixes you want created as GitHub issues on this repo.')
+
+        for i ,fix in enumerate(review['fix']):
+            st.checkbox(f"P{fix['priority']}: {fix['title']} (+{fix['gain']} points)",key=f"fix_{i}")
+            st.markdown(f"{a} - " for a in fix['actions'])
+
+        if st.button('Create Selected Issue'):
+            chosen=[i for i in range(len(review['fix'])) if st.session_state.get(f'fix_{i}')]
+            if not chosen:
+                st.warning('Tick at least one fix first.')
+            else:
+                config={'configurable':{'thread_id':st.session_state.thread_id}}
+                with st.spinner('Creating issues...'):
+                    out=asyncio.run(app.ainvoke(Command(resume=chosen),config))
+                st.session_state.outcome=out.get('final','')
+                st.session_state.stage='done'
+                st.rerun()
+
+    else:
+        st.subheader('Result')
+        st.text(st.session_state.outcome or 'No issues were created.')
 
 
 

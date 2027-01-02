@@ -44,7 +44,8 @@ START → gather_facts → scores_repo → approve_fixes (PAUSE) → router
 LangGraph · LangChain `create_agent` · `langchain-mcp-adapters` · GitHub MCP server · Gemini 2.5 Flash · Pydantic · Streamlit
 ## Setup
 
-**1. Clone and create a virtual environment**
+**1. Clone the repo and create a virtual environment** (Python 3.11 or newer)
+
 ```bash
 git clone https://github.com/<your-username>/<your-repo-name>.git
 cd <your-repo-name>
@@ -53,7 +54,9 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-**2. Create a GitHub fine-grained token** (Settings → Developer settings → Personal access tokens → Fine-grained tokens)
+**2. Create a GitHub fine-grained token**
+
+GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token
 
 | Setting | Value |
 |---|---|
@@ -62,29 +65,21 @@ pip install -r requirements.txt
 | Issues | Read and write |
 | Metadata | Read-only (added automatically) |
 
-Tokens can always read public repos, so reviewing works on any public repo. Issue creation works only on the repos you selected.
+Fine-grained tokens can always read public repos, so reviewing works on any public repo. Issue creation works only on the repos you selected.
 
-**3. Create a `.env` file**
+**3. Create a `.env` file in the project folder**
+
 ```text
 GEMINI_API_KEY=your_gemini_key
 GITHUB_TOKEN=github_pat_xxxxx
 ```
-## Usage
 
-1. Paste a repo link, for example `https://github.com/username/repo`.
-2. Click **Review this repo** and wait about a minute.
-3. Read the scores and the fix list.
-4. Tick the fixes you want, then click **Create selected issues**.
-5. Open the repo's **Issues** tab to see them.
+**4. Run the app**
 
-
-
-
-
-**4. Run**
 ```bash
 streamlit run app.py
 ```
+
 ## Safety notes
 
 - The agent reads text written by other people (READMEs, issues), which could contain instructions meant to mislead an LLM. The agent has read-only tools, and every write needs human approval.

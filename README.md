@@ -31,14 +31,15 @@ START → gather_facts → scores_repo → approve_fixes (PAUSE) → router
 
 ## Key ideas
 
-- **MCP client:** connects to GitHub's official remote MCP server with `langchain-mcp-adapters`. Tools are discovered at run time, not hard-coded.
-- **Agent for reading, direct call for writing:** the LLM chooses tools only for exploring. Writing is done by plain code with exact inputs.
-- **Read-only allowlist:** the agent receives 3 read tools out of the 47 the server listed for my token. It cannot see any write tool.
-- **Human approval:** nothing is written to GitHub until a person ticks a fix and clicks the button.
-- **Structured output:** Gemini fills Pydantic forms (`Category`, `Fixes`, `Review`), not free text.
-- **Hybrid scoring:** the LLM judges each category, and code clamps the scores, calculates the overall score and sorts the fixes.
-- **Schema-checked writes:** the `issue_write` call matches the tool's published schema (`method`, `owner` and `repo` are required).
+- **MCP client.** The app connects to GitHub's official remote MCP server with `langchain-mcp-adapters`. Tools are discovered at run time with `get_tools()` and are not hard-coded.
+- **Agent for reading, direct call for writing.** The LLM chooses tools only while exploring. Writing is done by plain code with exact inputs.
+- **Read-only allowlist.** The agent receives 3 tools (`get_file_contents`, `list_commits`, `list_issues`). The server listed 47 tools for my token when I checked, including tools that edit or delete files. None of those reach the agent.
+- **Human approval.** Nothing is written to GitHub until a person ticks a fix and clicks the button. The graph is paused with `interrupt()` and continues with `Command(resume=...)`.
+- **Structured output.** Gemini fills Pydantic forms (`Category`, `Fixes`, `Review`) and never returns free text for the scores.
+- **Hybrid scoring.** The LLM judges each category. Code clamps the scores, calculates the overall score and sorts the fixes.
+- **Schema-checked writes.** The `issue_write` call matches the tool's published schema: `method`, `owner` and `repo` are required, and `method="create"` creates a new issue.
 - **Streamlit session state.** The review, the thread ID and the current stage are kept in `st.session_state`, and the graph is cached, so the paused run survives Streamlit's reruns.
+
 ## Tech stack
 
 LangGraph · LangChain `create_agent` · `langchain-mcp-adapters` · GitHub MCP server · Gemini 2.5 Flash · Pydantic · Streamlit

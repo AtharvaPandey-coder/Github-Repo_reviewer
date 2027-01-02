@@ -29,6 +29,16 @@ START → gather_facts → scores_repo → approve_fixes (PAUSE) → router
 | `router_function` | Code | Stops if nothing was approved |
 | `create_issues` | Direct MCP call | Creates one issue per approved fix |
 
+### The 6 scoring categories
+
+1. README quality
+2. Project structure
+3. Setup instructions
+4. Commit history
+5. Demo and results
+6. Tests and license
+
+
 ## Key ideas
 
 - **MCP client.** The app connects to GitHub's official remote MCP server with `langchain-mcp-adapters`. Tools are discovered at run time with `get_tools()` and are not hard-coded.

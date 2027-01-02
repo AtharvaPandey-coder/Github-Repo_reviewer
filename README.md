@@ -1,17 +1,28 @@
 # 🔍 GitHub Repo Reviewer
 
-A LangGraph agent that reads any public GitHub repo through the **GitHub MCP server**, scores it for internship readiness, proposes fixes, and creates GitHub issues for the fixes **you approve**.
+A LangGraph agent with a Streamlit UI. It reads any public GitHub repo through the **GitHub MCP server**, scores it for internship readiness, proposes fixes, and creates GitHub issues only for the fixes **you approve**.
 
-![Agent workflow](graph.png)
+![Review screen](screenshot1.png)
 
 ## What it does
 
-1. You paste a GitHub repo link.
-2. An agent explores the repo using read-only MCP tools (files, README, commits, issues).
+1. Paste a GitHub repo link.
+2. An agent explores the repo with read-only MCP tools (files, README, commits, issues).
 3. Gemini scores the repo in 6 categories, and code calculates the overall score.
-4. You see a prioritized fix list with concrete steps.
-5. You tick the fixes you want. Only then does the app create GitHub issues, one per fix.
+4. You see a prioritized list of fixes, each with concrete steps.
+5. You tick the fixes you want and click a button. The app then creates one GitHub issue per ticked fix.
 
+## The app
+
+| Screen | What you see |
+|---|---|
+| **1. Input** | A text box for the repo link and a **Review this repo** button |
+| **2. Review** | The overall score out of 10, six category scores with reasons, and a checkbox list of fixes (priority, estimated points, steps) |
+| **3. Result** | After you click **Create selected issues**, a message for each issue: created or failed |
+
+| Review screen | Result screen |
+|---|---|
+| ![Review](screenshot1.png) | ![Result](screenshot2.png) |
 
 ## How it works
 
@@ -23,11 +34,11 @@ START → gather_facts → scores_repo → approve_fixes (PAUSE) → router
 
 | Node | Type | Job |
 |---|---|---|
-| `gather_facts` | Agent + MCP read tools | Explores the repo and collects facts |
-| `scores_repo` | LLM judge + code | Scores 6 categories; code averages and sorts |
-| `approve_fixes` | Human-in-the-loop | `interrupt()` pauses the graph until you choose |
-| `router_function` | Code | Stops if nothing was approved |
-| `create_issues` | Direct MCP call | Creates one issue per approved fix |
+| `gather_facts` | Agent with MCP read tools | Explores the repo and collects facts |
+| `scores_repo` | LLM judge plus code | Gemini scores 6 categories; code clamps the scores, averages them and sorts the fixes |
+| `approve_fixes` | Human-in-the-loop | `interrupt()` pauses the graph and sends the review to the UI |
+| `router_function` | Code | Ends the run if no fix was approved |
+| `create_issues` | Direct MCP call | Creates one issue per approved fix with `issue_write` |
 
 ### The 6 scoring categories
 
@@ -37,7 +48,6 @@ START → gather_facts → scores_repo → approve_fixes (PAUSE) → router
 4. Commit history
 5. Demo and results
 6. Tests and license
-
 
 ## Key ideas
 
@@ -53,6 +63,7 @@ START → gather_facts → scores_repo → approve_fixes (PAUSE) → router
 ## Tech stack
 
 LangGraph · LangChain `create_agent` · `langchain-mcp-adapters` · GitHub MCP server · Gemini 2.5 Flash · Pydantic · Streamlit
+
 ## Setup
 
 **1. Clone the repo and create a virtual environment** (Python 3.11 or newer)
@@ -91,9 +102,29 @@ GITHUB_TOKEN=github_pat_xxxxx
 streamlit run app.py
 ```
 
+## Usage
+
+1. Paste a repo link, for example `https://github.com/username/repo`.
+2. Click **Review this repo** and wait about a minute.
+3. Read the scores and the fix list.
+4. Tick the fixes you want and click **Create selected issues**.
+5. Open the repo's **Issues** tab to see them.
+
+## Project structure
+
+```text
+├── app.py              # agent, graph and Streamlit UI
+├── requirements.txt
+├── .env                # secrets (not committed)
+├── .gitignore
+├── screenshot1.png
+├── screenshot2.png
+└── README.md
+```
+
 ## Safety notes
 
-- The agent reads text written by other people (READMEs, issues), which could contain instructions meant to mislead an LLM. The agent has read-only tools, and every write needs human approval.
+- The agent reads text written by other people (READMEs, issue titles). That text can contain instructions meant to mislead an LLM. The agent has read-only tools, and every write needs human approval.
 - Keep `.env` out of Git. Use a token limited to the repos you need, with a short expiry.
 - Use issue creation only on repos you own.
 
@@ -112,15 +143,6 @@ streamlit run app.py
 - Detect duplicate issues before creating new ones
 - Add a downloadable review report
 
-## Project structure
-
-```text
-├── app.py              # agent and Streamlit UI
-├── requirements.txt
-├── .env                # secrets (not committed)
-├── .gitignore
-└── README.md
-```
 ## Author
 
 **Atharva Pandey**, B.Tech Computer Science student building toward an AI/ML engineering career.

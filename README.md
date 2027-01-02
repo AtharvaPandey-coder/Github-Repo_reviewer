@@ -101,10 +101,10 @@ streamlit run app.py
 
 ## Future improvements
 
-- Evaluate the scores against manually rated repos and report the error
+- Measure the scores against manually rated repos and report the error
 - Add a custom MCP server with job-market data, to compare a repo's tech stack with what employers ask for
-- Add a downloadable review report
 - Detect duplicate issues before creating new ones
+- Add a downloadable review report
 
 ## Project structure
 

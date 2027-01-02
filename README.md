@@ -20,9 +20,6 @@ A LangGraph agent with a Streamlit UI. It reads any public GitHub repo through t
 | **2. Review** | The overall score out of 10, six category scores with reasons, and a checkbox list of fixes (priority, estimated points, steps) |
 | **3. Result** | After you click **Create selected issues**, a message for each issue: created or failed |
 
-| Review screen | Result screen |
-|---|---|
-| ![Review](screenshot1.png) | ![Result](screenshot2.png) |
 
 ## How it works
 

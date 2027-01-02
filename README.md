@@ -93,10 +93,11 @@ streamlit run app.py
 
 ## Known limitations
 
-- The scores come from an LLM reading a text summary of the repo, so they are an estimate and not a measurement.
+- The scores come from an LLM reading a text summary of the repo. They are an estimate, not a measurement.
 - The agent samples key files and does not read every file in large repos.
-- The `gain` value on each fix is an estimate.
-- Clicking create twice creates duplicate issues.
+- The points gained per fix (`gain`) are an estimate.
+- Clicking **Create selected issues** twice creates duplicate issues.
+- The paused run is kept in memory, so closing the app discards it.
 
 ## Future improvements
 

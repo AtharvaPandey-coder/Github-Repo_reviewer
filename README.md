@@ -1,8 +1,7 @@
 # 🔍 GitHub Repo Reviewer
 
 A LangGraph agent with a Streamlit UI. It reads any public GitHub repo through the **GitHub MCP server**, scores it for internship readiness, proposes fixes, and creates GitHub issues only for the fixes **you approve**.
-
-![Review screen](screenshot1.png)
+ ![Agent workflow](graph.png)
 
 ## What it does
 
